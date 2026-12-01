@@ -1,3 +1,4 @@
+#include <chrono>
 #include "FlightManagementSystem.h"
 string ToLower(string text) {
     for (int i = 0; i < text.length(); i++) {
@@ -75,7 +76,14 @@ void BST::SearchFlight() {
     int id;
     cout << endl << "Enter Flight ID: ";
     cin >> id;
+
+    auto start = chrono::steady_clock::now();
     Flight* f = Find(id);
+    auto end = chrono::steady_clock::now();
+
+    auto timeTaken = chrono::duration_cast<chrono::microseconds>(end - start).count();
+    cout << endl << "BST Search Time: " << timeTaken << " microseconds";
+
     if (f == NULL)
         cout << endl << "Flight not found!";
     else

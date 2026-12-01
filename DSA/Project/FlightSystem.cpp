@@ -1,3 +1,4 @@
+#include <chrono>
 #include "FlightSystem.h"
 FlightSystem::FlightSystem() {
     network.LoadFromFile();
@@ -180,8 +181,13 @@ void FlightSystem::Run() {
             tree.DestinationFeature();
         else if (choice == 7)
             runway.displayDepartureBoard();
-        else if (choice == 8)
+        else if (choice == 8) {
+            auto start = chrono::steady_clock::now();
             runway.clearFlightForTakeoff();
+            auto end = chrono::steady_clock::now();
+            auto timeTaken = chrono::duration_cast<chrono::microseconds>(end - start).count();
+            cout << endl << "Max-Heap Takeoff Time: " << timeTaken << " microseconds";
+        }
         else if (choice == 9)
             runway.declareEmergency();
         else if (choice == 10)
@@ -190,12 +196,22 @@ void FlightSystem::Run() {
             network.AddRouteFeature();
         else if (choice == 12)
             network.Display();
-        else if (choice == 13)
+        else if (choice == 13) {
+            auto start = chrono::steady_clock::now();
             network.ReachableFeature();
+            auto end = chrono::steady_clock::now();
+            auto timeTaken = chrono::duration_cast<chrono::microseconds>(end - start).count();
+            cout << endl << "BFS Reachable Airports Time: " << timeTaken << " microseconds";
+        }
         else if (choice == 14)
             FewestStopsFeature();
-        else if (choice == 15)
+        else if (choice == 15) {
+            auto start = chrono::steady_clock::now();
             network.AllRoutesFeature();
+            auto end = chrono::steady_clock::now();
+            auto timeTaken = chrono::duration_cast<chrono::microseconds>(end - start).count();
+            cout << endl << "DFS All Possible Routes Time: " << timeTaken << " microseconds";
+        }
         else if (choice == 0) {
             SaveAll();
             cout << endl << "Exiting Program...";
